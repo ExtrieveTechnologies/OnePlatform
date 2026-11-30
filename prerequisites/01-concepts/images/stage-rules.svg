@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 600" width="980" height="600" font-family="'Segoe UI', Arial, sans-serif">
+  <title>One form, three stages: how each stage's rules change what the form shows</title>
+  <defs>
+    <style>
+      .h { font-size: 15px; font-weight: 700; fill: #1a202c; }
+      .hc { font-family: Consolas, 'Cascadia Mono', monospace; font-size: 10px; fill: #4a5568; }
+      .rl { font-size: 13px; font-weight: 600; fill: #2d3748; }
+      .rs { font-size: 11px; fill: #718096; }
+      .v { font-size: 12px; fill: #1a202c; }
+      .vg { font-size: 12px; fill: #718096; }
+      .chip { font-size: 10px; font-weight: 700; letter-spacing: 0.05em; }
+      .grid { stroke: #e2e8f0; stroke-width: 1; }
+      .mono { font-family: Consolas, 'Cascadia Mono', monospace; font-size: 12px; fill: #1A6E7A; }
+    </style>
+    <!-- Cell styles, drawn once and reused -->
+    <g id="mand">
+      <rect x="0" y="0" width="92" height="18" rx="9" fill="#E3F5FA" stroke="#1A8291"/>
+      <text x="46" y="13" text-anchor="middle" class="chip" fill="#1A6E7A">MANDATORY</text>
+      <rect x="0" y="26" width="200" height="24" rx="4" fill="#ffffff" stroke="#1A8291" stroke-width="1.5"/>
+    </g>
+    <g id="show">
+      <rect x="0" y="0" width="92" height="18" rx="9" fill="#EEF8EA" stroke="#5BAF49"/>
+      <text x="46" y="13" text-anchor="middle" class="chip" fill="#3D7A30">SHOW</text>
+      <rect x="0" y="26" width="200" height="24" rx="4" fill="#ffffff" stroke="#a0aec0"/>
+    </g>
+    <g id="ro">
+      <rect x="0" y="0" width="92" height="18" rx="9" fill="#edf2f7" stroke="#a0aec0"/>
+      <text x="46" y="13" text-anchor="middle" class="chip" fill="#4a5568">READONLY</text>
+      <rect x="0" y="26" width="200" height="24" rx="4" fill="#edf2f7" stroke="#cbd5e0"/>
+    </g>
+    <g id="hid">
+      <rect x="0" y="0" width="92" height="18" rx="9" fill="#fff5f5" stroke="#e53e3e" stroke-dasharray="3 2"/>
+      <text x="46" y="13" text-anchor="middle" class="chip" fill="#c53030">HIDDEN</text>
+      <rect x="0" y="26" width="200" height="24" rx="4" fill="none" stroke="#cbd5e0" stroke-dasharray="4 3"/>
+      <text x="100" y="43" text-anchor="middle" font-size="11" font-style="italic" fill="#a0aec0">not in the schema</text>
+    </g>
+  </defs>
+
+  <rect x="0" y="0" width="980" height="600" rx="10" fill="#ffffff"/>
+
+  <!-- Column headers -->
+  <text x="20" y="34" class="h">Configured on the category</text>
+  <text x="20" y="54" class="rs">the same form at every stage</text>
+
+  <rect x="240" y="14" width="230" height="52" rx="6" fill="#f7fafc" stroke="#cbd5e0"/>
+  <text x="355" y="36" text-anchor="middle" class="h">Maker</text>
+  <text x="355" y="55" text-anchor="middle" class="hc">GetStagedSchemaBlocking(id, "")</text>
+
+  <rect x="480" y="14" width="230" height="52" rx="6" fill="#f7fafc" stroke="#cbd5e0"/>
+  <text x="595" y="36" text-anchor="middle" class="h">Checker</text>
+  <text x="595" y="55" text-anchor="middle" class="hc">GetStagedSchemaBlocking(id, "Checker")</text>
+
+  <rect x="720" y="14" width="240" height="52" rx="6" fill="#f7fafc" stroke="#cbd5e0"/>
+  <text x="840" y="36" text-anchor="middle" class="h">Approver</text>
+  <text x="840" y="55" text-anchor="middle" class="hc">GetStagedSchemaBlocking(id, "Approver")</text>
+
+  <!-- Row lines -->
+  <line x1="20" y1="80" x2="960" y2="80" class="grid"/>
+  <line x1="20" y1="144" x2="960" y2="144" class="grid"/>
+  <line x1="20" y1="208" x2="960" y2="208" class="grid"/>
+  <line x1="20" y1="272" x2="960" y2="272" class="grid"/>
+  <line x1="20" y1="336" x2="960" y2="336" class="grid"/>
+  <line x1="20" y1="400" x2="960" y2="400" class="grid"/>
+  <line x1="20" y1="464" x2="960" y2="464" class="grid"/>
+
+  <!-- Row 1: Customer Name -->
+  <text x="20" y="108" class="rl">Customer Name</text><text x="20" y="126" class="rs">field</text>
+  <use href="#mand" x="255" y="88"/><text x="265" y="131" class="v">A. Sample</text>
+  <use href="#ro" x="495" y="88"/><text x="505" y="131" class="vg">A. Sample</text>
+  <use href="#ro" x="740" y="88"/><text x="750" y="131" class="vg">A. Sample</text>
+
+  <!-- Row 2: Loan Amount -->
+  <text x="20" y="172" class="rl">Loan Amount</text><text x="20" y="190" class="rs">field</text>
+  <use href="#show" x="255" y="152"/><text x="265" y="195" class="v">2,50,000.00</text>
+  <use href="#mand" x="495" y="152"/><text x="505" y="195" class="v">2,50,000.00</text>
+  <use href="#ro" x="740" y="152"/><text x="750" y="195" class="vg">2,50,000.00</text>
+
+  <!-- Row 3: Verification Notes -->
+  <text x="20" y="236" class="rl">Verification Notes</text><text x="20" y="254" class="rs">field</text>
+  <use href="#hid" x="255" y="216"/>
+  <use href="#mand" x="495" y="216"/><text x="505" y="259" class="v">Address verified</text>
+  <use href="#ro" x="740" y="216"/><text x="750" y="259" class="vg">Address verified</text>
+
+  <!-- Row 4: Sanction Remarks -->
+  <text x="20" y="300" class="rl">Sanction Remarks</text><text x="20" y="318" class="rs">field</text>
+  <use href="#hid" x="255" y="280"/>
+  <use href="#hid" x="495" y="280"/>
+  <use href="#mand" x="740" y="280"/><text x="750" y="323" class="v">Approved</text>
+
+  <!-- Row 5: PAN Card -->
+  <text x="20" y="364" class="rl">PAN Card</text><text x="20" y="382" class="rs">document type</text>
+  <use href="#mand" x="255" y="344"/><text x="265" y="387" class="v">pan.pdf</text>
+  <use href="#ro" x="495" y="344"/><text x="505" y="387" class="vg">pan.pdf  (view only)</text>
+  <use href="#ro" x="740" y="344"/><text x="750" y="387" class="vg">pan.pdf  (view only)</text>
+
+  <!-- Row 6: Checklist -->
+  <text x="20" y="428" class="rl">Customer called back</text><text x="20" y="446" class="rs">checklist</text>
+  <use href="#hid" x="255" y="408"/>
+  <use href="#mand" x="495" y="408"/>
+  <rect x="505" y="440" width="12" height="12" rx="2" fill="#ffffff" stroke="#4a5568"/><text x="524" y="451" class="v">tick to send on</text>
+  <use href="#ro" x="740" y="408"/>
+  <rect x="750" y="440" width="12" height="12" rx="2" fill="#a0aec0" stroke="#718096"/>
+  <path d="M752 446 l3 3 l5 -6" fill="none" stroke="#ffffff" stroke-width="1.6"/><text x="769" y="451" class="vg">ticked</text>
+
+  <!-- Legend -->
+  <text x="20" y="500" class="h">What your app reads</text>
+
+  <g transform="translate(20 514)">
+    <rect x="0" y="0" width="92" height="18" rx="9" fill="#E3F5FA" stroke="#1A8291"/>
+    <text x="46" y="13" text-anchor="middle" class="chip" fill="#1A6E7A">MANDATORY</text>
+  </g>
+  <text x="122" y="527" class="mono">IsMandatory = true</text>
+
+  <g transform="translate(260 514)">
+    <rect x="0" y="0" width="92" height="18" rx="9" fill="#EEF8EA" stroke="#5BAF49"/>
+    <text x="46" y="13" text-anchor="middle" class="chip" fill="#3D7A30">SHOW</text>
+  </g>
+  <text x="362" y="527" class="mono">IsMandatory = false</text>
+
+  <g transform="translate(520 514)">
+    <rect x="0" y="0" width="92" height="18" rx="9" fill="#edf2f7" stroke="#a0aec0"/>
+    <text x="46" y="13" text-anchor="middle" class="chip" fill="#4a5568">READONLY</text>
+  </g>
+  <text x="622" y="527" class="mono">IsReadOnly = true</text>
+
+  <g transform="translate(780 514)">
+    <rect x="0" y="0" width="92" height="18" rx="9" fill="#fff5f5" stroke="#e53e3e" stroke-dasharray="3 2"/>
+    <text x="46" y="13" text-anchor="middle" class="chip" fill="#c53030">HIDDEN</text>
+  </g>
+  <text x="882" y="527" class="mono">left out</text>
+
+  <text x="20" y="572" font-size="12" fill="#4a5568">The stage names and rules are examples. An administrator sets them per category in the Admin Module; your app only reads them.</text>
+</svg>

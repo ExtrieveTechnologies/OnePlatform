@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 720" width="1000" height="720" font-family="'Segoe UI', Arial, sans-serif">
+  <title>Anatomy of an Extrieve OnePlatform form: what the user sees, and where each part comes from in the schema</title>
+  <defs>
+    <style>
+      .lbl { font-size: 13px; fill: #2d3748; }
+      .val { font-size: 13px; fill: #1a202c; }
+      .muted { font-size: 12px; fill: #718096; }
+      .sect { font-size: 12px; font-weight: 600; fill: #4a5568; letter-spacing: 0.06em; }
+      .ct { font-family: Consolas, 'Cascadia Mono', monospace; font-size: 13px; font-weight: 700; fill: #1A6E7A; }
+      .cd { font-size: 12px; fill: #4a5568; }
+      .box { fill: #ffffff; stroke: #a0aec0; stroke-width: 1; }
+      .lock { fill: #edf2f7; stroke: #cbd5e0; stroke-width: 1; }
+      .call { fill: #f7fafc; stroke: #8FD8EA; stroke-width: 1.2; }
+      .wire { fill: none; stroke: #1A8291; stroke-width: 1.4; }
+      .dot { fill: #1A8291; }
+      .req { fill: #c53030; font-weight: 700; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="720" rx="10" fill="#ffffff"/>
+
+  <text x="20" y="30" font-size="15" font-weight="700" fill="#1a202c">What the user sees (drawn by your app)</text>
+  <text x="560" y="30" font-size="15" font-weight="700" fill="#1a202c">Where it comes from</text>
+
+  <!-- Form panel -->
+  <rect x="20" y="44" width="500" height="650" rx="8" fill="#fafbfc" stroke="#c8ccd4"/>
+  <rect x="20" y="44" width="500" height="48" rx="8" fill="#1A6E7A"/>
+  <rect x="20" y="80" width="500" height="12" fill="#1A6E7A"/>
+  <text x="40" y="74" font-size="16" font-weight="600" fill="#ffffff">New case · Retail Loans</text>
+
+  <!-- Fields -->
+  <text x="40" y="122" class="sect">DETAILS</text>
+
+  <text x="40" y="155" class="lbl">Customer Name <tspan class="req">*</tspan></text>
+  <rect x="200" y="138" width="300" height="28" rx="4" class="box"/>
+  <text x="210" y="157" class="val">A. Sample</text>
+
+  <text x="40" y="200" class="lbl">Loan Amount</text>
+  <rect x="200" y="183" width="300" height="28" rx="4" class="box"/>
+  <text x="210" y="202" class="val">2,50,000.00</text>
+
+  <text x="40" y="245" class="lbl">Loan Type <tspan class="req">*</tspan></text>
+  <rect x="200" y="228" width="300" height="28" rx="4" class="box"/>
+  <text x="210" y="247" class="val">Home Loan</text>
+  <path d="M480 238 l6 7 l6 -7" fill="none" stroke="#4a5568" stroke-width="1.5"/>
+
+  <text x="40" y="290" class="lbl">Branch <tspan class="req">*</tspan></text>
+  <rect x="200" y="273" width="300" height="28" rx="4" class="box"/>
+  <text x="210" y="292" class="val">Branch A</text>
+  <path d="M480 283 l6 7 l6 -7" fill="none" stroke="#4a5568" stroke-width="1.5"/>
+  <rect x="200" y="306" width="300" height="46" rx="4" class="lock"/>
+  <text x="212" y="325" class="muted">IFSC</text><text x="262" y="325" class="val">HDFC0000123</text>
+  <text x="212" y="344" class="muted">City</text><text x="262" y="344" class="val">Mumbai</text>
+  <text x="440" y="325" class="muted">read-only</text>
+
+  <!-- Documents -->
+  <text x="40" y="390" class="sect">DOCUMENTS</text>
+
+  <rect x="40" y="402" width="460" height="74" rx="6" class="box"/>
+  <text x="54" y="424" class="lbl"><tspan fill="#718096">KYC ›</tspan> PAN Card <tspan class="req">*</tspan></text>
+  <rect x="420" y="408" width="70" height="24" rx="4" fill="#E3F5FA" stroke="#1A8291"/>
+  <text x="455" y="425" text-anchor="middle" font-size="12" fill="#1A6E7A">Attach</text>
+  <text x="70" y="458" class="lbl">PAN Number</text>
+  <rect x="200" y="442" width="200" height="24" rx="4" class="box"/>
+  <text x="210" y="459" class="val">ABCDE1234F</text>
+
+  <rect x="40" y="486" width="460" height="40" rx="6" class="box"/>
+  <text x="54" y="511" class="lbl"><tspan fill="#718096">Income ›</tspan> Salary Slip</text>
+  <rect x="420" y="494" width="70" height="24" rx="4" fill="#E3F5FA" stroke="#1A8291"/>
+  <text x="455" y="511" text-anchor="middle" font-size="12" fill="#1A6E7A">Attach</text>
+
+  <!-- Checklist -->
+  <text x="40" y="562" class="sect">CHECKLIST</text>
+  <rect x="40" y="576" width="15" height="15" rx="2" fill="#ffffff" stroke="#4a5568"/>
+  <text x="66" y="589" class="lbl">Original documents verified <tspan class="req">*</tspan></text>
+
+  <!-- Buttons -->
+  <line x1="40" y1="618" x2="500" y2="618" stroke="#e2e8f0"/>
+  <rect x="380" y="632" width="120" height="34" rx="5" fill="#1A6E7A"/>
+  <text x="440" y="654" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">Submit</text>
+  <text x="40" y="654" class="muted"><tspan class="req">*</tspan> required at this stage</text>
+
+  <!-- Callouts -->
+  <g>
+    <rect x="560" y="46" width="420" height="44" rx="6" class="call"/>
+    <text x="572" y="64" class="ct">CategoryRef  ·  FormSchema.CategoryName</text>
+    <text x="572" y="82" class="cd">The kind of case. Chosen from GetCategoriesBlocking().</text>
+    <path d="M505 68 H560" class="wire"/><circle cx="505" cy="68" r="3" class="dot"/>
+  </g>
+  <g>
+    <rect x="560" y="130" width="420" height="44" rx="6" class="call"/>
+    <text x="572" y="148" class="ct">schema.Fields → FieldDescriptor</text>
+    <text x="572" y="166" class="cd">Name "CustomerName", Type TEXT, IsMandatory true</text>
+    <path d="M505 152 H560" class="wire"/><circle cx="505" cy="152" r="3" class="dot"/>
+  </g>
+  <g>
+    <rect x="560" y="180" width="420" height="44" rx="6" class="call"/>
+    <text x="572" y="198" class="ct">FieldDescriptor.Type = AMOUNT</text>
+    <text x="572" y="216" class="cd">The data type picks the input control and its checks.</text>
+    <path d="M505 197 H530 V202 H560" class="wire"/><circle cx="505" cy="197" r="3" class="dot"/>
+  </g>
+  <g>
+    <rect x="560" y="230" width="420" height="44" rx="6" class="call"/>
+    <text x="572" y="248" class="ct">Kind = MASTER</text>
+    <text x="572" y="266" class="cd">A dropdown. MasterListName "Loan Types" names its master.</text>
+    <path d="M505 242 H530 V252 H560" class="wire"/><circle cx="505" cy="242" r="3" class="dot"/>
+  </g>
+  <g>
+    <rect x="560" y="280" width="420" height="58" rx="6" class="call"/>
+    <text x="572" y="298" class="ct">Kind = MASTERADDITIONAL</text>
+    <text x="572" y="316" class="cd">A dropdown whose pick also shows extra columns of</text>
+    <text x="572" y="332" class="cd">the entry (AdditionalColumns), read-only.</text>
+    <path d="M505 287 H560" class="wire"/><circle cx="505" cy="287" r="3" class="dot"/>
+    <path d="M505 329 H530 V310 H560" class="wire"/><circle cx="505" cy="329" r="3" class="dot"/>
+  </g>
+  <g>
+    <rect x="560" y="398" width="420" height="44" rx="6" class="call"/>
+    <text x="572" y="416" class="ct">schema.ResolvedDocTypes → DocType</text>
+    <text x="572" y="434" class="cd">Group "KYC", Name "PAN Card", IsMandatory true</text>
+    <path d="M505 420 H560" class="wire"/><circle cx="505" cy="420" r="3" class="dot"/>
+  </g>
+  <g>
+    <rect x="560" y="448" width="420" height="44" rx="6" class="call"/>
+    <text x="572" y="466" class="ct">DocType.Fields → FieldDescriptor</text>
+    <text x="572" y="484" class="cd">A document type can carry fields of its own.</text>
+    <path d="M405 454 H540 V470 H560" class="wire"/><circle cx="405" cy="454" r="3" class="dot"/>
+  </g>
+  <g>
+    <rect x="560" y="566" width="420" height="44" rx="6" class="call"/>
+    <text x="572" y="584" class="ct">schema.Checklists → ChecklistItem</text>
+    <text x="572" y="602" class="cd">Id "DOCS_OK", a yes/no question, IsMandatory true</text>
+    <path d="M505 583 H530 V588 H560" class="wire"/><circle cx="505" cy="583" r="3" class="dot"/>
+  </g>
+  <g>
+    <rect x="560" y="628" width="420" height="58" rx="6" class="call"/>
+    <text x="572" y="646" class="ct">GetStageActionsBlocking → AgentAction</text>
+    <text x="572" y="664" class="cd">The actions belong to the stage, not the form. Each one</text>
+    <text x="572" y="680" class="cd">says where it sends the case.</text>
+    <path d="M505 649 H560" class="wire"/><circle cx="505" cy="649" r="3" class="dot"/>
+  </g>
+</svg>
